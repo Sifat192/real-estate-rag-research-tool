@@ -38,6 +38,7 @@ real-estate-rag-research-tool/
 │   └── config.toml
 ├── .env.example
 ├── .gitignore
+├── LICENSE
 ├── requirements.txt
 └── README.md
 ```
@@ -125,4 +126,4 @@ Python · Streamlit · LangChain · Gemini 2.5 Flash · Hugging Face Sentence Tr
 
 ## License
 
-No license has been added. Add a license file if you intend to permit reuse or redistribution.
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for the full license text.
