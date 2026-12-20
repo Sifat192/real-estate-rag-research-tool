@@ -2,6 +2,10 @@
 
 A Streamlit research assistant that ingests real-estate listings and market/news pages, stores text chunks in ChromaDB, retrieves relevant passages, and generates grounded answers with Gemini 2.5 Flash.
 
+## Live demo
+
+**Try the deployed application:** [Real Estate Research Tool](https://real-estate-rag-research-tool-2bufdbvnvctzlx4v4lydg6.streamlit.app/)
+
 ## AI-assisted development
 
 This project was developed through an iterative, multi-assistant workflow:
