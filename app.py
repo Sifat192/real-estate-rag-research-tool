@@ -26,23 +26,20 @@ with st.sidebar:
     process = st.button("Process URLs", type="primary", use_container_width=True)
 
 if process:
-    if not google_api_key:
-        st.error("Add GOOGLE_API_KEY in Streamlit Secrets or enter it in the sidebar.")
-    else:
-        with st.status("Collecting and indexing source content…", expanded=True) as status:
-            try:
-                chunks, warnings = index_urls(urls, scraper_api_key=scraper_api_key)
-                for warning in warnings:
-                    st.warning(warning)
-                if chunks:
-                    st.session_state["indexed_urls"] = [u.strip() for u in urls if u.strip()]
-                    st.session_state["chunk_count"] = len(chunks)
-                    status.update(label=f"Indexed {len(chunks)} chunks.", state="complete", expanded=False)
-                else:
-                    status.update(label="No usable content was extracted.", state="error")
-            except Exception as exc:
-                status.update(label="Indexing failed.", state="error")
-                st.exception(exc)
+    with st.status("Collecting and indexing source content…", expanded=True) as status:
+        try:
+            chunks, warnings = index_urls(urls, scraper_api_key=scraper_api_key)
+            for warning in warnings:
+                st.warning(warning)
+            if chunks:
+                st.session_state["indexed_urls"] = [u.strip() for u in urls if u.strip()]
+                st.session_state["chunk_count"] = len(chunks)
+                status.update(label=f"Indexed {len(chunks)} chunks.", state="complete", expanded=False)
+            else:
+                status.update(label="No usable content was extracted.", state="error")
+        except Exception as exc:
+            status.update(label="Indexing failed.", state="error")
+            st.exception(exc)
 
 count = indexed_chunk_count()
 if count:
