@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import streamlit as st
 from langchain_chroma import Chroma
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
@@ -14,10 +15,12 @@ COLLECTION_NAME = "real_estate_research"
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 
 
+@st.cache_resource
 def get_embeddings():
     return HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
 
 
+@st.cache_resource
 def get_vector_store():
     PERSIST_DIR.mkdir(parents=True, exist_ok=True)
     return Chroma(collection_name=COLLECTION_NAME,
