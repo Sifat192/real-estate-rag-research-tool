@@ -1,16 +1,11 @@
-# Secrets and local environment
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
-
-# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 .pytest_cache/
-
-# Local vector database and model cache
 chroma_db/
 .cache/
