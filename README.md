@@ -2,7 +2,14 @@
 
 A Streamlit research assistant that ingests real-estate listings and market/news pages, stores text chunks in ChromaDB, retrieves relevant passages, and generates grounded answers with Gemini 2.5 Flash.
 
-> This project was initially scaffolded with assistance from Gemini AI. The repository documents the current implementation; it does not claim that every website can be scraped successfully.
+## AI-assisted development
+
+This project was developed through an iterative, multi-assistant workflow:
+
+- **Gemini:** Used during the initial implementation and development of the application.
+- **ChatGPT:** Used in a later development pass for code review, debugging, refactoring, restructuring the codebase, and improving the application architecture and documentation.
+
+The AI assistants supported the software-development process; they are not agents inside the deployed application. The application itself is a RAG pipeline, not a multi-agent system.
 
 ## Features
 
@@ -49,7 +56,7 @@ Activate the environment:
 
 **Windows PowerShell**
 ```powershell
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 ```
 
 **macOS/Linux**
